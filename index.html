@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Scatter a quantum wave packet from an adjustable barrier and compare live probabilities with the plane-wave prediction.">
+  <title>Quantum Tunneling Lab | SurfingCoder</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body data-layout="quantum-tunneling-lab">
+<main class="tunnel-lab">
+  <div class="lab-intro">
+    <div>
+      <h1>Quantum Tunneling <span>Lab</span></h1>
+      <p>Send a wave packet toward a barrier and see how much gets through.</p>
+    </div>
+    <a href="https://github.com/netcodermike/quantum-tunneling-lab">Project source</a>
+  </div>
+  <div class="workspace">
+    <section class="panel" aria-labelledby="plot-title">
+      <div class="panel-title">
+        <h2 id="plot-title">Wave packet scattering</h2>
+        <span class="clock" id="clock">t = 0.00</span>
+      </div>
+      <canvas id="plot" role="img" aria-label="Position versus quantum probability density with the barrier potential and central incident energy on a separate scale" aria-describedby="plot-note"></canvas>
+      <ul class="legend" aria-label="Chart legend">
+        <li><span class="key density"></span>Probability density</li>
+        <li><span class="key potential"></span>Barrier potential</li>
+        <li><span class="key energy"></span>Central energy</li>
+      </ul>
+      <div class="playback">
+        <button class="primary" id="play" type="button">Play packet</button>
+        <button id="restart" type="button">Reset</button>
+        <button id="jump" type="button">Jump to result</button>
+        <label>Speed
+          <select id="speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+      </div>
+      <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+      <p class="plot-note" id="plot-note" aria-live="polite">Packet ready on the left.</p>
+    </section>
+    <section class="panel controls" aria-labelledby="setup-title">
+      <h2 id="setup-title">Experiment setup</h2>
+      <label for="preset">Preset</label>
+      <select id="preset">
+        <option value="tunneling">Below the barrier</option>
+        <option value="thin">Thin barrier</option>
+        <option value="above">Above the barrier</option>
+        <option value="custom">Custom</option>
+      </select>
+      <div class="slider">
+        <div><label for="energy">Packet central energy</label><output for="energy" id="energy-value">0.80</output></div>
+        <input type="range" id="energy" min="0.25" max="2.50" step="0.05" value="0.80">
+      </div>
+      <div class="slider">
+        <div><label for="height">Barrier height</label><output for="height" id="height-value">1.15</output></div>
+        <input type="range" id="height" min="0" max="3" step="0.05" value="1.15">
+      </div>
+      <div class="slider">
+        <div><label for="width">Barrier width</label><output for="width" id="width-value">1.25</output></div>
+        <input type="range" id="width" min="0.125" max="3.5" step="0.125" value="1.25">
+      </div>
+      <p class="relaunch-note">Changing a setting prepares a new packet.</p>
+      <section class="prediction" aria-labelledby="prediction-title">
+        <h3 id="prediction-title">Plane-wave transmission</h3>
+        <p><strong id="prediction">–</strong> <span id="regime"></span></p>
+        <p>Prediction for a single energy. The packet contains a range of energies.</p>
+      </section>
+    </section>
+    <section class="panel probabilities" aria-labelledby="probability-title">
+      <div class="panel-title">
+        <h2 id="probability-title">Packet probability by region</h2>
+        <span class="norm" id="norm">Total 100.00%</span>
+      </div>
+      <div class="distribution" aria-hidden="true">
+        <span class="tone-left"></span><span class="tone-inside"></span><span class="tone-right"></span>
+      </div>
+      <dl class="metrics">
+        <div><dt><span class="point tone-left"></span>Left of barrier</dt><dd id="left">100.00%</dd></div>
+        <div><dt><span class="point tone-inside"></span>Inside barrier</dt><dd id="inside">0.00%</dd></div>
+        <div><dt><span class="point tone-right"></span>Right of barrier</dt><dd id="right">0.00%</dd></div>
+      </dl>
+      <p>The left side includes the incoming packet until it reaches the barrier. After the packets separate, the outer regions approximate reflection and transmission.</p>
+    </section>
+  </div>
+  <details class="model-note">
+    <summary>About the model</summary>
+    <p>The simulation evolves a normalized Gaussian packet with the one-dimensional Schrödinger equation using a Crank–Nicolson solver. Axes use scaled units with ℏ = m = 1. The plot shows a 56-unit window. Region probabilities integrate over the full grid.</p>
+    <p><a href="https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers">Rectangular barrier transmission at OpenStax</a></p>
+  </details>
+</main>
+
+</body>
+</html>
