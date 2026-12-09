@@ -4,7 +4,9 @@ Send a quantum wave packet into a barrier and track reflected and transmitted pr
 
 [Play on SurfingCoder](https://surfingcoder.com/apps/quantum-tunneling-lab/).
 
-![A scattered wave packet shows probability on each side of a rectangular barrier, with a separate plane-wave transmission prediction.](preview.webp)
+![A scattered wave packet shows probability on each side of a rectangular barrier, with a separate plane-wave transmission prediction.](docs/demo.webp)
+
+Select **Step 0.18** while paused to evolve ten solver steps and inspect the changing probabilities without starting continuous playback.
 
 ## Model
 
@@ -13,6 +15,10 @@ A one-dimensional Crank–Nicolson solver evolves a Gaussian packet. The graph s
 ## Run locally
 
 Serve this directory with `python -m http.server 8000` and open `http://localhost:8000/`. The app uses HTML, CSS, JavaScript modules, and Canvas and runs offline once served locally.
+
+## Verify
+
+Run `node --test` with Node.js 22 or newer.
 
 ## Reference
 
