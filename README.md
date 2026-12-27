@@ -23,3 +23,11 @@ Run `node --test` with Node.js 22 or newer.
 ## Reference
 
 [OpenStax on quantum tunneling](https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers)
+
+## Barrier trials (browser)
+
+Change barrier width at fixed energy to compare predicted transmission.
+
+Choose **Capture A** below the workspace, adjust the controls, then choose **Capture B**. The two snapshots stay fixed while you experiment. Replace B to try another variation. A new A starts a fresh pair. Clear pair discards both without changing the current view. Captures are local to this page and disappear on reload.
+
+![Two captured browser results](docs/comparison.webp)
